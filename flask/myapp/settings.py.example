@@ -1,0 +1,39 @@
+from . import auth
+
+class AppConfig:
+
+    CAS_ENDPOINT = ""
+
+    CAS_SERVICE_URL = "http://localhost:8000/auth/cas/login"
+
+    CAS_LOGIN_URL = "http://localhost:8000/auth/cas/login"
+
+    CAS_CLIENT_HTTPLIB = "requests"
+
+    CAS_CLIENT_KWARGS = { 'verify': False }
+
+    CAS_VERSION = 2
+
+    CAS_VALIDATE_FUNC = [auth.validate_user]
+
+    CAS_LOGIN_CALLBACK = auth.login
+
+    CAS_LOGOUT_CALLBACK = auth.logout
+
+    CAS_PROXY_CALLBACK = auth.save_pgt
+
+    CAS_REDIRECT_FIELD = "next"
+
+    CAS_ERROR_MSG = "Your account does not exist or is not authorized to log in."
+
+    CAS_LOGIN_REDIRECT_URL = "homepage"
+
+    CAS_LOGOUT_REDIRECT_URL = "http://localhost:8000/"
+
+    CAS_ERROR_REDIRECT_URL = "login_error"
+
+    CAS_ALLOWED_PROXIES = []
+
+    CAS_PROXY_CALLBACK_URL = "http://localhost:8000/auth/cas/proxy/callback"
+
+    CAS_PROXY_TICKET_HEADER = "X-CAS-Ticket"

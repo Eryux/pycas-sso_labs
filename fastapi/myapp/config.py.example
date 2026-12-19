@@ -1,0 +1,14 @@
+from pycas_sso.apps.fastapi.config import CASSettings
+
+cas_settings = CASSettings(
+    cas_endpoint = "",
+    cas_service_url = "http://localhost:8000/auth/redirect",
+    cas_login_url = "http://localhost:8000/auth/redirect",
+    cas_client_kwargs = { 'verify': False },
+    cas_version = 2,
+    cas_redirect_field = "next",
+    cas_logout_redirect_url = "http://localhost:8000/",
+    cas_allowed_proxies = [],
+    cas_proxy_callback_url = "http://localhost:8000/auth/callback",
+    cas_proxy_ticket_header = "X-CAS-Ticket"
+)

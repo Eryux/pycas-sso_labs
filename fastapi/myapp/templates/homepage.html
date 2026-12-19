@@ -1,0 +1,11 @@
+{% extends 'root.html' %}
+
+{% block content %}
+<h1>Using pycas-sso with FastAPI</h1>
+
+{% if user %}
+    <p>Congratulation! You can now access to the <a href="/protected">protected</a> page.</p>
+{% else %}
+    <p>You are not connected, please <a href="/auth/login">log in</a> first.</p>
+{% endif %}
+{% endblock %}

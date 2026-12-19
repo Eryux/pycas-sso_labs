@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Using pycas-sso with Flask</title>
+        <style>
+            body { position: relative; font-size: 1rem; font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; }
+            header { width: 100%; background-color: #e9e9e9; }
+            nav { width: 800px; margin: 0 auto;}
+            nav p { margin: 0; padding: 1rem 0; }
+            section { width: 800px; margin: 2rem auto 0 auto; border: 1px solid #e9e9e9; border-radius: 5px; }
+            article { padding: 1rem; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                {% if g.user %}
+                    <p>Hello, <b>{{ g.user.username }}</b>. [<a href="{{ url_for('auth:cas.logout') }}">Log out</a>]</p>
+                {% else %}
+                    <p>[<a href="{{ url_for('auth:cas.login') }}">Log in</a>]</p>
+                {% endif %}
+                </nav>
+        </header>
+        <section>
+            <article>
+                {% block content %}{% endblock %}
+            </article>
+        </section>
+    </body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'root.html' %}
+
+{% block content %}
+<h1>Using pycas-sso with Flask</h1>
+
+{% if g.user %}
+    <p>Congratulation! You can now access to the <a href="{{ url_for('protected') }}">protected</a> page.</p>
+{% else %}
+    <p>You are not connected, please <a href="{{ url_for('auth:cas.login') }}">log in</a> first.</p>
+{% endif %}
+{% endblock %}

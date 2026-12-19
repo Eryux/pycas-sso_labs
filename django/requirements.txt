@@ -1,0 +1,4 @@
+Django==6.1.4
+djangorestframework==3.18.3
+daphne==4.2.3
+pycas-sso[httpx]
